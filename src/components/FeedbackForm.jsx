@@ -21,16 +21,11 @@ function FeedbackForm() {
     }
   }, [feedbackEdit])
 
-  // NOTE: This should be checking input value not state as state won't be the updated value until the next render of the component
-
-  // prettier-ignore
-  const handleTextChange = ({ target: { value } }) => { // 👈  get the value
+  const handleTextChange = ({ target: { value } }) => {
     if (value === '') {
       setBtnDisabled(true)
       setMessage(null)
-      
-  // prettier-ignore
-    } else if (value.trim().length < 10) { // 👈 check for less than 10
+    } else if (value.trim().length < 10) {
       setMessage('Text must be at least 10 characters')
       setBtnDisabled(true)
     } else {
@@ -43,25 +38,28 @@ function FeedbackForm() {
   const handleSubmit = (e) => {
     e.preventDefault()
     if (text.trim().length > 10) {
-      const newFeedback = {
-        text,
-        rating,
-      }
-
       if (feedbackEdit.edit === true) {
-        updateFeedback(feedbackEdit.item.id, newFeedback)
+        const wasResolved = feedbackEdit.item.status === 'resolved'
+        const updatedFeedback = {
+          text,
+          rating,
+          status: wasResolved ? 'open' : feedbackEdit.item.status,
+        }
+        updateFeedback(feedbackEdit.item.id, updatedFeedback)
       } else {
+        const newFeedback = {
+          text,
+          rating,
+        }
         addFeedback(newFeedback)
       }
 
-      // NOTE: reset to default state after submission
-      setBtnDisabled(true) // 👈  add this line to reset disabled
-      setRating(10) //👈 add this line to set rating back to 10
+      setBtnDisabled(true)
+      setRating(10)
       setText('')
     }
   }
 
-  // NOTE: pass selected to RatingSelect so we don't need local duplicate state
   return (
     <Card>
       <form onSubmit={handleSubmit}>
