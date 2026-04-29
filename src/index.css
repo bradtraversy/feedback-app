@@ -125,6 +125,34 @@ input:focus {
   align-items: center;
 }
 
+.filter-buttons {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  border: 2px solid #fff;
+  border-radius: 20px;
+  background: transparent;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.filter-btn.active {
+  background: #ff6a95;
+  border-color: #ff6a95;
+  color: #fff;
+}
+
 .num-display {
   position: absolute;
   top: -10px;
@@ -143,6 +171,36 @@ input:focus {
 
 .edit {
   right: 40px;
+}
+
+.status-toggle {
+  position: absolute;
+  top: 10px;
+  right: 60px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-badge.open {
+  background-color: #ff6a95;
+  color: #fff;
+}
+
+.status-badge.resolved {
+  background-color: #28a745;
+  color: #fff;
 }
 
 .btn {
