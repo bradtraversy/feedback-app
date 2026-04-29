@@ -7,22 +7,24 @@ function FeedbackStats() {
   const openCount = feedback.filter((item) => item.status === 'open').length
   const resolvedCount = feedback.filter((item) => item.status === 'resolved').length
 
-  const filteredCount =
+  const filteredFeedback =
     filter === 'all'
-      ? feedback.length
+      ? feedback
       : filter === 'open'
-      ? openCount
-      : resolvedCount
+      ? feedback.filter((item) => item.status === 'open')
+      : feedback.filter((item) => item.status === 'resolved')
+
+  const filteredCount = filteredFeedback.length
 
   const average =
-    feedback.length === 0
+    filteredFeedback.length === 0
       ? 0
-      : feedback.reduce((acc, { rating }) => acc + rating, 0) / feedback.length
+      : filteredFeedback.reduce((acc, { rating }) => acc + rating, 0) / filteredFeedback.length
 
   return (
     <>
       <div className='feedback-stats'>
-        <h4>{feedback.length} Reviews</h4>
+        <h4>{filteredCount} Reviews</h4>
         <h4>Average Rating: {average.toFixed(1).replace(/[.,]0$/, '')}</h4>
       </div>
       <div className='current-filter-info'>
