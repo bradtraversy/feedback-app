@@ -125,6 +125,21 @@ input:focus {
   align-items: center;
 }
 
+.current-filter-info {
+  color: #fff;
+  margin: 10px 0;
+  padding: 10px 15px;
+  background-color: rgba(255, 106, 149, 0.2);
+  border-radius: 8px;
+  border-left: 4px solid #ff6a95;
+}
+
+.current-filter-info h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
 .filter-buttons {
   display: flex;
   gap: 10px;

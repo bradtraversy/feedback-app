@@ -7,7 +7,12 @@ function FeedbackStats() {
   const openCount = feedback.filter((item) => item.status === 'open').length
   const resolvedCount = feedback.filter((item) => item.status === 'resolved').length
 
-
+  const filteredCount =
+    filter === 'all'
+      ? feedback.length
+      : filter === 'open'
+      ? openCount
+      : resolvedCount
 
   const average =
     feedback.length === 0
@@ -19,6 +24,9 @@ function FeedbackStats() {
       <div className='feedback-stats'>
         <h4>{feedback.length} Reviews</h4>
         <h4>Average Rating: {average.toFixed(1).replace(/[.,]0$/, '')}</h4>
+      </div>
+      <div className='current-filter-info'>
+        <h4>当前显示: {filteredCount} 条{filter === 'all' ? '（全部）' : filter === 'open' ? '（Open）' : '（Resolved）'}</h4>
       </div>
       <div className='filter-buttons'>
         <button
