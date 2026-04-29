@@ -9,6 +9,7 @@ export const FeedbackProvider = ({ children }) => {
     item: {},
     edit: false,
   })
+  const [filter, setFilter] = useState('all')
 
   useEffect(() => {
     fetchFeedback()
@@ -30,7 +31,7 @@ export const FeedbackProvider = ({ children }) => {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(newFeedback),
+      body: JSON.stringify({ ...newFeedback, status: 'open' }),
     })
 
     const data = await response.json()
@@ -59,15 +60,30 @@ export const FeedbackProvider = ({ children }) => {
 
     const data = await response.json()
 
-    // NOTE: no need to spread data and item
     setFeedback(feedback.map((item) => (item.id === id ? data : item)))
 
-    // FIX: this fixes being able to add a feedback after editing
-    // credit to Jose https://www.udemy.com/course/react-front-to-back-2022/learn/lecture/29768200#questions/16462688
     setFeedbackEdit({
       item: {},
       edit: false,
     })
+  }
+
+  // Toggle feedback status (open <-> resolved)
+  const toggleStatus = async (id) => {
+    const item = feedback.find((item) => item.id === id)
+    const newStatus = item.status === 'open' ? 'resolved' : 'open'
+
+    const response = await fetch(`/feedback/${id}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ ...item, status: newStatus }),
+    })
+
+    const data = await response.json()
+
+    setFeedback(feedback.map((item) => (item.id === id ? data : item)))
   }
 
   // Set item to be updated
@@ -84,10 +100,13 @@ export const FeedbackProvider = ({ children }) => {
         feedback,
         feedbackEdit,
         isLoading,
+        filter,
+        setFilter,
         deleteFeedback,
         addFeedback,
         editFeedback,
         updateFeedback,
+        toggleStatus,
       }}
     >
       {children}

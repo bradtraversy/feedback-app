@@ -3,16 +3,19 @@
     {
       "id": 1,
       "rating": 10,
-      "text": "This is feedback item 1 coming from the backend"
+      "text": "This is feedback item 1 coming from the backend",
+      "status": "open"
     },
     {
       "id": 2,
       "rating": 8,
-      "text": "This is feedback item 2 coming from the backend"
+      "text": "This is feedback item 2 coming from the backend",
+      "status": "open"
     },
     {
-      "text": "Updated all packages to latest",
+      "text": "Updated feedback content - testing edit functionality",
       "rating": 6,
+      "status": "open",
       "id": 4
     }
   ]
